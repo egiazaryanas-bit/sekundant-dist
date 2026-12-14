@@ -32,18 +32,23 @@ h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);font-weight:600;line-
 .plan{
   display:grid;gap:8px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:#1b2128;
 }
-.plan strong{font-size:1.15rem}
 .plan .price{font-family:var(--serif);font-size:1.75rem;margin:0}
 .plan .muted{color:var(--muted);font-size:.92rem;margin:0}
 .btn{
   display:inline-block;margin-top:8px;padding:12px 18px;border-radius:10px;background:var(--steel);color:#0f1216;
-  font-weight:700;text-decoration:none!important;
+  font-weight:700;text-decoration:none!important;border:none;cursor:pointer;font:inherit;
 }
 .btn:hover{filter:brightness(1.05)}
 .btn--ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.paybox{margin:28px 0;padding:20px;border:1px solid var(--line);border-radius:12px;background:#1b2128}
+.paybox.hidden{display:none}
+.paybox dl{margin:12px 0 0;display:grid;gap:8px}
+.paybox dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.paybox dd{margin:0;font-size:1.05rem}
 ol{padding-left:1.2em;color:var(--muted)}li{margin:10px 0}
 .note{margin-top:28px;padding:16px 18px;border-left:3px solid var(--steel);background:#1b2128;color:var(--muted);font-size:.95rem}
 .foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+code{font-family:var(--mono);font-size:.9em;color:var(--steel)}
 </style>
 </head>
 <body>
@@ -58,33 +63,44 @@ ol{padding-left:1.2em;color:var(--muted)}li{margin:10px 0}
 
   <p class="mono">Оплата · Pro</p>
   <h1>Оплатить и получить ключ</h1>
-  <p class="lead">Карта на сайте пока не подключена — оплата вручную за минуту. После перевода пришлю ключ <code>SEK1.…</code> на почту. Возврат 14 дней.</p>
+  <p class="lead" id="lead">После оплаты пришлю ключ <code>SEK1.…</code> на почту. Возврат 14 дней.</p>
 
   <div class="plans">
     <div class="plan">
       <span class="mono">Месяц</span>
       <p class="price">990 ₽</p>
       <p class="muted">Pro на 30 дней</p>
-      <a class="btn" href="mailto:egiazaryanas@gmail.com?subject=%D0%A1%D0%B5%D0%BA%D1%83%D0%BD%D0%B4%D0%B0%D0%BD%D1%82%20Pro%20990%20%E2%82%BD&body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%0A%0A%D0%A5%D0%BE%D1%87%D1%83%20Pro%20%D0%BD%D0%B0%20%D0%BC%D0%B5%D1%81%D1%8F%D1%86%20(990%20%E2%82%BD).%0A%D0%A4%D0%98%D0%9E%20%2F%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%3A%0AEmail%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BB%D1%8E%D1%87%D0%B0%3A%0A">Написать · 990 ₽</a>
+      <a class="btn" id="cta-month" href="#">Оплатить · 990 ₽</a>
     </div>
     <div class="plan">
       <span class="mono">Год</span>
       <p class="price">9 900 ₽</p>
       <p class="muted">825 ₽/мес · два месяца в подарок · счёт юрлицу</p>
-      <a class="btn btn--ghost" href="mailto:egiazaryanas@gmail.com?subject=%D0%A1%D0%B5%D0%BA%D1%83%D0%BD%D0%B4%D0%B0%D0%BD%D1%82%20Pro%209%20900%20%E2%82%BD%2F%D0%B3%D0%BE%D0%B4&body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%0A%0A%D0%A5%D0%BE%D1%87%D1%83%20Pro%20%D0%BD%D0%B0%20%D0%B3%D0%BE%D0%B4%20(9%20900%20%E2%82%BD).%0A%D0%A4%D0%98%D0%9E%20%2F%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%3A%0AEmail%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BB%D1%8E%D1%87%D0%B0%3A%0A%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%81%D1%87%D1%91%D1%82%20%D0%BD%D0%B0%20%D1%8E%D1%80%D0%BB%D0%B8%D1%86%D0%BE%3A%20%D0%B4%D0%B0%20%2F%20%D0%BD%D0%B5%D1%82%0A">Написать · 9 900 ₽</a>
+      <a class="btn btn--ghost" id="cta-year" href="#">Оплатить · 9 900 ₽</a>
     </div>
     <div class="plan">
       <span class="mono">Ранний доступ · 100 мест</span>
       <p class="price">6 900 ₽</p>
       <p class="muted">Первый год · взамен 20 мин интервью и честный отзыв</p>
-      <a class="btn btn--ghost" href="mailto:egiazaryanas@gmail.com?subject=%D0%A1%D0%B5%D0%BA%D1%83%D0%BD%D0%B4%D0%B0%D0%BD%D1%82%20early%206%20900%20%E2%82%BD&body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%0A%0A%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%BD%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%20(6%20900%20%E2%82%BD%20%D0%B7%D0%B0%20%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B9%20%D0%B3%D0%BE%D0%B4).%0A%D0%A4%D0%98%D0%9E%3A%0AEmail%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BB%D1%8E%D1%87%D0%B0%3A%0A">Занять место · 6 900 ₽</a>
+      <a class="btn btn--ghost" id="cta-early" href="#">Занять место · 6 900 ₽</a>
     </div>
   </div>
 
+  <div class="paybox hidden" id="sbp-box">
+    <p class="mono">СБП / перевод</p>
+    <dl>
+      <div><dt>Получатель</dt><dd id="sbp-recipient"></dd></div>
+      <div><dt>Телефон СБП</dt><dd id="sbp-phone"></dd></div>
+      <div id="sbp-bank-row" class="hidden"><dt>Банк</dt><dd id="sbp-bank"></dd></div>
+      <div><dt>Назначение</dt><dd id="sbp-purpose"></dd></div>
+    </dl>
+    <p class="muted" style="margin:16px 0 0;font-size:.92rem">После перевода напишите на <a href="mailto:egiazaryanas@gmail.com">egiazaryanas@gmail.com</a> — пришлю чек и ключ.</p>
+  </div>
+
   <p class="mono">Как это работает</p>
-  <ol>
-    <li>Напишите письмо с тарифом (кнопки выше) — отвечу реквизитами СБП или счётом.</li>
-    <li>Оплатите → пришлю чек и ключ <code>SEK1.…</code>.</li>
+  <ol id="steps">
+    <li>Выберите тариф и оплатите (кнопки выше).</li>
+    <li>Напишите на почту сумму и email для ключа → пришлю чек и <code>SEK1.…</code>.</li>
     <li>В приложении: <strong>Тарифы</strong> → вставить ключ → активировать.</li>
   </ol>
 
@@ -95,5 +111,63 @@ ol{padding-left:1.2em;color:var(--muted)}li{margin:10px 0}
     <a href="mailto:egiazaryanas@gmail.com">egiazaryanas@gmail.com</a>
   </div>
 </div>
+<script>
+(function () {
+  var MAIL = "egiazaryanas@gmail.com";
+  function mailto(subject, body) {
+    return "mailto:" + MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  var defaults = {
+    month: mailto("Секундант Pro 990 ₽", "Здравствуйте!\n\nХочу Pro на месяц (990 ₽).\nФИО / компания:\nEmail для ключа:\n"),
+    year: mailto("Секундант Pro 9 900 ₽/год", "Здравствуйте!\n\nХочу Pro на год (9 900 ₽).\nФИО / компания:\nEmail для ключа:\nНужен счёт на юрлицо: да / нет\n"),
+    early: mailto("Секундант early 6 900 ₽", "Здравствуйте!\n\nХочу ранний доступ (6 900 ₽ за первый год).\nФИО:\nEmail для ключа:\n")
+  };
+  function setCta(id, href, label) {
+    var a = document.getElementById(id);
+    if (!a) return;
+    a.href = href;
+    if (label) a.textContent = label;
+  }
+  function apply(cfg) {
+    cfg = cfg || {};
+    var p = cfg.prodamus || {};
+    var phone = (cfg.sbp_phone || "").trim();
+    var hasCard = !!(p.month || p.year || p.early);
+    var lead = document.getElementById("lead");
+    if (hasCard) {
+      lead.textContent = "Оплата картой / СБП через платёжную ссылку. Ключ SEK1.… пришлю на почту после оплаты. Возврат 14 дней.";
+      setCta("cta-month", p.month || defaults.month, p.month ? "Оплатить картой · 990 ₽" : null);
+      setCta("cta-year", p.year || defaults.year, p.year ? "Оплатить картой · 9 900 ₽" : null);
+      setCta("cta-early", p.early || defaults.early, p.early ? "Оплатить картой · 6 900 ₽" : null);
+    } else if (phone.length >= 6) {
+      lead.textContent = "Оплата СБП за минуту — реквизиты ниже. После перевода напишите на почту: пришлю чек и ключ SEK1.… Возврат 14 дней.";
+      setCta("cta-month", "#sbp-box", "СБП · 990 ₽");
+      setCta("cta-year", "#sbp-box", "СБП · 9 900 ₽");
+      setCta("cta-early", "#sbp-box", "СБП · 6 900 ₽");
+      document.getElementById("sbp-box").classList.remove("hidden");
+      document.getElementById("sbp-recipient").textContent = cfg.recipient || "Егиазарян Артём Самвелович";
+      document.getElementById("sbp-phone").textContent = phone;
+      document.getElementById("sbp-purpose").textContent = (cfg.purpose || "Секундант, лицензия Pro") + ", [ваше ФИО]";
+      if (cfg.bank) {
+        document.getElementById("sbp-bank-row").classList.remove("hidden");
+        document.getElementById("sbp-bank").textContent = cfg.bank;
+      }
+      document.getElementById("steps").innerHTML =
+        "<li>Переведите сумму по СБП (кнопки ведут к реквизитам).</li>" +
+        "<li>Напишите на " + MAIL + " тариф и email для ключа.</li>" +
+        "<li>В приложении: <strong>Тарифы</strong> → ключ → активировать.</li>";
+    } else {
+      lead.textContent = "Карта на сайте подключается (Prodamus). Пока — напишите письмо с тарифом; отвечу реквизитами СБП. Ключ SEK1.… на почту. Возврат 14 дней.";
+      setCta("cta-month", defaults.month, "Написать · 990 ₽");
+      setCta("cta-year", defaults.year, "Написать · 9 900 ₽");
+      setCta("cta-early", defaults.early, "Занять место · 6 900 ₽");
+    }
+  }
+  fetch("pay.public.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(apply)
+    .catch(function () { apply({}); });
+})();
+</script>
 </body>
 </html>
