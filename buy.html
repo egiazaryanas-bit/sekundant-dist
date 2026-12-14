@@ -11,69 +11,60 @@
 <meta property="og:image" content="https://ai-sekundant.ru/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="theme-color" content="#0e1218">
+<meta name="theme-color" content="#14181d">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="icon.png" sizes="256x256">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
-:root,html[data-theme="dark"]{
-  --bg:#0e1218;--panel:#151b24;--panel2:#1c2430;--line:#2a3545;--text:#e8edf4;--muted:#8b97a8;
-  --accent:#3d8fd9;--accent-text:#d6ebff;--logo:url("icon.png");--wrap:820px;
+:root{
+  --ink:#0f1216;--slate:#151a20;--line:rgba(178,196,214,.14);--text:#e6ebf0;--muted:#9aa6b2;
+  --steel:#7fc4d6;--serif:"Cormorant Garamond",serif;--sans:"Manrope",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;--wrap:820px;
 }
-html[data-theme="light"]{
-  --bg:#eef3f1;--panel:#fff;--panel2:#f4f8f6;--line:#cfdad5;--text:#1a2e2a;--muted:#5f736c;
-  --accent:#0f766e;--accent-text:#0b5a54;--logo:url("icon-light.png");
-}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Manrope","Segoe UI",system-ui,sans-serif;line-height:1.6}
-a{color:var(--accent-text);text-decoration:none}a:hover{text-decoration:underline}
+*{box-sizing:border-box}body{margin:0;background:var(--slate);color:var(--text);font-family:var(--sans);line-height:1.6}
+a{color:var(--steel);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{width:min(var(--wrap),100% - 40px);margin:0 auto;padding:48px 0 80px}
-.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;font-size:14px;gap:12px;flex-wrap:wrap}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;font-size:14px;gap:16px;flex-wrap:wrap}
 .nav a{color:var(--muted);text-decoration:none}.nav a:hover{color:var(--text)}
 .brand{display:flex;gap:10px;align-items:center;color:var(--text)!important;font-weight:700;text-decoration:none!important}
-.brand .logo{width:26px;height:26px;border-radius:7px;background:var(--logo) center/cover}
-.mono{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-h1{font-size:clamp(2rem,5vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:8px 0 16px}
+.brand img{width:26px;height:26px;border-radius:6px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
+h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);font-weight:600;line-height:1.15;margin:8px 0 16px}
 .lead{color:var(--muted);font-size:1.05rem;margin:0 0 28px}
 .plans{display:grid;gap:12px;margin:24px 0 32px}
 .plan{
-  display:grid;gap:8px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+  display:grid;gap:8px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:#1b2128;
 }
-.plan .price{font-size:1.75rem;font-weight:800;letter-spacing:-.02em;margin:0}
+.plan .price{font-family:var(--serif);font-size:1.75rem;margin:0}
 .plan .muted{color:var(--muted);font-size:.92rem;margin:0}
 .btn{
-  display:inline-block;margin-top:8px;padding:12px 18px;border-radius:10px;background:var(--accent);color:#fff;
+  display:inline-block;margin-top:8px;padding:12px 18px;border-radius:10px;background:var(--steel);color:#0f1216;
   font-weight:700;text-decoration:none!important;border:none;cursor:pointer;font:inherit;
 }
 .btn:hover{filter:brightness(1.05)}
 .btn--ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.paybox{margin:28px 0;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.paybox{margin:28px 0;padding:20px;border:1px solid var(--line);border-radius:12px;background:#1b2128}
 .paybox.hidden{display:none}
 .paybox dl{margin:12px 0 0;display:grid;gap:8px}
-.paybox dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.paybox dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .paybox dd{margin:0;font-size:1.05rem}
 ol{padding-left:1.2em;color:var(--muted)}li{margin:10px 0}
-.note{margin-top:28px;padding:16px 18px;border-left:3px solid var(--accent);background:var(--panel2);color:var(--muted);font-size:.95rem}
+.note{margin-top:28px;padding:16px 18px;border-left:3px solid var(--steel);background:#1b2128;color:var(--muted);font-size:.95rem}
 .foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;color:var(--accent)}
-.theme-btn{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.hidden{display:none}
+code{font-family:var(--mono);font-size:.9em;color:var(--steel)}
 </style>
-<script>
-(function(){try{var t=localStorage.getItem('sekundant-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
-</script>
 </head>
 <body>
 <div class="wrap">
   <nav class="nav">
-    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Секундант</a>
-    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-      <button type="button" class="theme-btn" id="themeBtn">Тема</button>
-      <a href="install.html">Скачать</a>
+    <a class="brand" href="index.html"><img src="icon.png" alt="">Секундант</a>
+    <span>
+      <a href="install.html">Скачать</a> ·
       <a href="oferta.html">Оферта</a>
-    </div>
+    </span>
   </nav>
 
   <p class="mono">Оплата · Pro</p>
@@ -127,14 +118,6 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;color:var(--acce
   </div>
 </div>
 <script>
-(function(){
-  var b=document.getElementById('themeBtn');
-  if(b)b.addEventListener('click',function(){
-    var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-    document.documentElement.setAttribute('data-theme',next);
-    try{localStorage.setItem('sekundant-theme',next);}catch(e){}
-  });
-})();
 (function () {
   var MAIL = "egiazaryanas@gmail.com";
   function mailto(subject, body) {
