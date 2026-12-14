@@ -145,13 +145,17 @@ a{color:inherit}
 /* HERO */
 .hero{
   position:relative;overflow:hidden;isolation:isolate;
-  padding:96px 0 48px;
+  min-height:100vh;min-height:100svh;
+  display:flex;align-items:center;
+  padding:88px 0 40px;
+  box-sizing:border-box;
   background:
     radial-gradient(70% 55% at 82% 22%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
     radial-gradient(55% 45% at 12% 78%, color-mix(in srgb, var(--me) 14%, transparent), transparent 60%),
     radial-gradient(40% 35% at 48% 8%, color-mix(in srgb, var(--them) 12%, transparent), transparent 70%),
     linear-gradient(180deg, transparent 70%, var(--bg) 100%);
 }
+.hero > .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 .hero__mesh{
   position:absolute;inset:-10% -5%;z-index:-2;pointer-events:none;
   background-image:
@@ -241,9 +245,9 @@ a{color:inherit}
 @media (min-width:1080px){
   .hero__grid{
     grid-template-columns:minmax(300px,.82fr) minmax(520px,1.28fr);
-    gap:32px;align-items:end;
+    gap:32px;align-items:center;
   }
-  .hero__copy{max-width:none;padding-bottom:8px}
+  .hero__copy{max-width:none}
 }
 .hero__brand{
   display:flex;align-items:center;gap:12px;margin:0 0 12px;
@@ -652,7 +656,7 @@ footer{
 @media (max-width:560px){
   .theme-btn span{display:none}
   .stage__grid{grid-template-columns:1fr}
-  .hero{padding:88px 0 40px}
+  .hero{padding:84px 0 32px;align-items:flex-start}
   .stage__person{min-height:220px}
 }
 @media (prefers-reduced-motion:reduce){
