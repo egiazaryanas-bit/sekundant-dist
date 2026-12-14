@@ -47,31 +47,31 @@
   --theme-color: #0e1218;
 }
 [data-theme="light"] {
-  --bg: #eef3f1;
-  --bg-glow: #dce8e4;
-  --bg-glow-2: #c5ddd655;
+  --bg: #e8f0ed;
+  --bg-glow: #b7ddd4;
+  --bg-glow-2: #9ecfc455;
   --panel: #ffffff;
-  --panel2: #f4f8f6;
-  --panel3: #e5eeea;
-  --line: #cfdad5;
-  --line-strong: #9eb5ad;
+  --panel2: #f3f8f6;
+  --panel3: #ddeae5;
+  --line: #c2d2cb;
+  --line-strong: #8eaaa1;
   --text: #1a2e2a;
   --muted: #5f736c;
   --accent: #0f766e;
   --accent-top: #14968c;
-  --accent-soft: #0f766e33;
+  --accent-soft: #0f766e44;
   --accent-text: #0b5a54;
   --me: #0f766e;
   --them: #a67c52;
   --warn: #b8860b;
   --ok: #1f8a5b;
-  --nav-bg: #e2ebe8e6;
+  --nav-bg: #dfeae6f0;
   --shadow: 0 16px 40px #1a2e2a22;
   --profile-stroke: rgba(26,46,42,.16);
   --profile-stroke-strong: rgba(26,46,42,.45);
   --call-scrim: #ffffffee;
   --logo-src: url("icon-light.png");
-  --theme-color: #eef3f1;
+  --theme-color: #e8f0ed;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -90,7 +90,7 @@ body::before{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode:overlay;
 }
-[data-theme="light"] body::before{opacity:.035}
+[data-theme="light"] body::before{opacity:.07;mix-blend-mode:multiply}
 img{max-width:100%;display:block}
 a{color:inherit}
 ::selection{background:var(--accent);color:#fff}
@@ -163,6 +163,12 @@ a{color:inherit}
   opacity:.35;transform:perspective(800px) rotateX(58deg) scale(1.35);
   transform-origin:70% 20%;
 }
+[data-theme="light"] .hero__mesh{
+  opacity:.55;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 28%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px);
+}
 .hero__orb{
   position:absolute;border-radius:50%;pointer-events:none;z-index:-1;filter:blur(40px);
   animation:orbFloat 14s ease-in-out infinite;
@@ -182,6 +188,10 @@ a{color:inherit}
   background:color-mix(in srgb, var(--them) 22%, transparent);
   animation-delay:-9s;animation-duration:16s;opacity:.7;
 }
+[data-theme="light"] .hero__orb{filter:blur(36px)}
+[data-theme="light"] .hero__orb--a{background:color-mix(in srgb, var(--accent) 55%, #7fd4c6);opacity:.85}
+[data-theme="light"] .hero__orb--b{background:color-mix(in srgb, var(--me) 45%, #a8e0d4);opacity:.8}
+[data-theme="light"] .hero__orb--c{background:color-mix(in srgb, var(--them) 40%, #e8c9a8);opacity:.75}
 @keyframes orbFloat{
   0%,100%{transform:translate(0,0) scale(1)}
   40%{transform:translate(-3%,4%) scale(1.08)}
@@ -192,12 +202,26 @@ a{color:inherit}
   background:linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 10%, transparent) 40%, transparent);
   filter:blur(20px);opacity:.8;
 }
+[data-theme="light"] .hero__beam{
+  background:linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 22%, transparent) 40%, transparent);
+  opacity:1;
+}
+[data-theme="light"] .hero{
+  background:
+    radial-gradient(70% 55% at 82% 22%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 62%),
+    radial-gradient(55% 45% at 12% 78%, color-mix(in srgb, var(--me) 24%, transparent), transparent 60%),
+    radial-gradient(40% 35% at 48% 8%, color-mix(in srgb, var(--them) 18%, transparent), transparent 70%),
+    linear-gradient(180deg, transparent 65%, var(--bg) 100%);
+}
 .hero__mark{
   position:absolute;right:-2%;top:4%;width:min(520px,70vw);height:auto;
   z-index:-1;pointer-events:none;opacity:.2;filter:saturate(1.05) drop-shadow(0 0 40px color-mix(in srgb, var(--accent) 35%, transparent));
   animation:markPulse 8s ease-in-out infinite;
 }
-[data-theme="light"] .hero__mark{opacity:.22;filter:saturate(1) drop-shadow(0 12px 36px color-mix(in srgb, var(--accent) 18%, transparent))}
+[data-theme="light"] .hero__mark{
+  opacity:.34;filter:saturate(1.05) drop-shadow(0 16px 40px color-mix(in srgb, var(--accent) 28%, transparent));
+  animation-name:markPulseLight;
+}
 .hero__mark img{width:100%;height:auto}
 .hero__mark .mark-light{display:none}
 [data-theme="light"] .hero__mark .mark-dark{display:none}
@@ -206,10 +230,9 @@ a{color:inherit}
   0%,100%{transform:translateY(0) scale(1);opacity:.18}
   50%{transform:translateY(-10px) scale(1.03);opacity:.26}
 }
-[data-theme="light"] .hero__mark{animation-name:markPulseLight}
 @keyframes markPulseLight{
-  0%,100%{transform:translateY(0) scale(1);opacity:.2}
-  50%{transform:translateY(-8px) scale(1.02);opacity:.28}
+  0%,100%{transform:translateY(0) scale(1);opacity:.3}
+  50%{transform:translateY(-8px) scale(1.03);opacity:.42}
 }
 
 .hero__grid{
@@ -317,6 +340,13 @@ a{color:inherit}
     radial-gradient(50% 40% at 100% 100%, color-mix(in srgb, var(--me) 8%, transparent), transparent 50%),
     transparent;
 }
+[data-theme="light"] .sec{
+  background:
+    radial-gradient(75% 60% at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 58%),
+    radial-gradient(55% 45% at 100% 100%, color-mix(in srgb, var(--me) 18%, transparent), transparent 52%),
+    radial-gradient(40% 35% at 70% 20%, color-mix(in srgb, var(--them) 10%, transparent), transparent 60%),
+    transparent;
+}
 .sec::before{
   content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
   background-image:
@@ -324,6 +354,12 @@ a{color:inherit}
     linear-gradient(90deg, color-mix(in srgb, var(--line) 40%, transparent) 1px, transparent 1px);
   background-size:48px 48px;
   mask-image:radial-gradient(65% 55% at 50% 30%, #000 10%, transparent 70%);
+}
+[data-theme="light"] .sec::before{
+  opacity:.38;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 26%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 20%, transparent) 1px, transparent 1px);
 }
 .sec > .wrap{position:relative;z-index:1}
 .sec--alt{
@@ -333,7 +369,14 @@ a{color:inherit}
     color-mix(in srgb,var(--panel) 82%,transparent);
   border-block:1px solid var(--line);
 }
+[data-theme="light"] .sec--alt{
+  background:
+    radial-gradient(85% 65% at 100% 0%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 58%),
+    radial-gradient(65% 55% at 0% 100%, color-mix(in srgb, var(--them) 16%, transparent), transparent 52%),
+    #f2f7f5;
+}
 .sec--alt::before{opacity:.16}
+[data-theme="light"] .sec--alt::before{opacity:.32}
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
   color:var(--accent);margin-bottom:12px;padding:6px 10px;border-radius:999px;
@@ -416,7 +459,22 @@ a{color:inherit}
   padding:8px 10px;border-radius:8px;
   background:rgba(8,12,18,.28);border:1px solid color-mix(in srgb, #fff 8%, transparent);
 }
-[data-theme="light"] .hint q{background:rgba(26,46,42,.05);border-color:var(--line)}
+[data-theme="light"] .hint q{background:rgba(15,118,110,.08);border-color:color-mix(in srgb, var(--accent) 25%, var(--line))}
+[data-theme="light"] .step,
+[data-theme="light"] .plan,
+[data-theme="light"] .pain,
+[data-theme="light"] .privacy__list li{
+  box-shadow:0 12px 28px rgba(26,46,42,.08);
+}
+[data-theme="light"] .step::before{opacity:1}
+[data-theme="light"] .plan--main{
+  box-shadow:0 18px 42px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent);
+}
+[data-theme="light"] footer{
+  background:
+    radial-gradient(70% 80% at 0% 100%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),
+    #f4f9f7;
+}
 .hint--warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
 .hint--warn::before{background:var(--warn)}
 .hint--warn b{color:var(--warn)}
@@ -535,6 +593,13 @@ details p{margin:10px 0 4px;color:var(--muted);font-size:15px}
     var(--bg);
   border-top:1px solid var(--line);
 }
+[data-theme="light"] .final{
+  background:
+    radial-gradient(720px 380px at 18% 0%, color-mix(in srgb, var(--accent) 36%, transparent), transparent 58%),
+    radial-gradient(520px 300px at 90% 80%, color-mix(in srgb, var(--me) 26%, transparent), transparent 52%),
+    radial-gradient(420px 260px at 60% 40%, color-mix(in srgb, var(--them) 16%, transparent), transparent 60%),
+    #e5efeb;
+}
 .final::before{
   content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;
   background-image:
@@ -542,6 +607,12 @@ details p{margin:10px 0 4px;color:var(--muted);font-size:15px}
     linear-gradient(90deg, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px);
   background-size:52px 52px;
   mask-image:radial-gradient(60% 50% at 30% 40%, #000, transparent 75%);
+}
+[data-theme="light"] .final::before{
+  opacity:.4;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px);
 }
 .final .wrap{position:relative;z-index:1}
 .final .cta{margin-top:8px}
