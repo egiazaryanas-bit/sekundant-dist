@@ -1,0 +1,604 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Секундант — профессиональный переговорщик на каждой встрече</title>
+<meta name="description" content="Секундант слушает Zoom, Телемост или Teams на вашем компьютере, держит план и подсказывает ход. После встречи — протокол и разбор. Звук не покидает компьютер. 14 дней бесплатно.">
+<meta name="theme-color" content="#14181d">
+<meta property="og:title" content="Секундант — профессиональный переговорщик на каждой встрече">
+<meta property="og:description" content="План до встречи, подсказки во время, протокол и разбор после. Расшифровка — на вашем компьютере.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1216;
+  --slate:#151a20;
+  --slate-2:#1b2128;
+  --slate-3:#232a33;
+  --line:rgba(178,196,214,.14);
+  --line-2:rgba(178,196,214,.26);
+  --text:#e6ebf0;
+  --muted:#9aa6b2;
+  --dim:#6c7783;
+  --steel:#7fc4d6;
+  --steel-2:#a9dbe7;
+  --steel-deep:#2f6f80;
+  --warn:#d9a35b;
+  --serif:"Cormorant Garamond", "Times New Roman", serif;
+  --sans:"Manrope", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --wrap:1180px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--slate);color:var(--text);
+  font-family:var(--sans);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--steel);color:var(--ink)}
+.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
+:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+
+/* grain overlay for the whole page */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:absolute;top:0;left:0;right:0;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px max(24px,(100% - var(--wrap))/2);
+}
+.nav__mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.04em}
+.nav__mark img{width:26px;height:26px;border-radius:6px}
+.nav__links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.nav__links a{text-decoration:none;transition:color .25s}
+.nav__links a:hover{color:var(--text)}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;min-height:100vh;min-height:100svh;overflow:hidden;
+  display:flex;align-items:center;isolation:isolate;
+  background:var(--ink);
+}
+.hero__atmo{position:absolute;inset:-10%;z-index:-2;
+  background:
+    radial-gradient(60% 55% at 78% 30%, rgba(127,196,214,.20), transparent 60%),
+    radial-gradient(50% 60% at 12% 85%, rgba(47,111,128,.30), transparent 65%),
+    radial-gradient(80% 80% at 50% 50%, #1a2027 0%, #0f1216 70%);
+  animation:drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-3%,2%,0) scale(1.06)}
+}
+/* table edge: perspective rules suggesting a long negotiation table */
+.hero__table{position:absolute;inset:auto 0 0 0;height:46%;z-index:-1;
+  perspective:600px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 100%);
+          mask-image:linear-gradient(to top,#000 10%,transparent 100%);
+}
+.hero__table::before{content:"";position:absolute;left:-50%;right:-50%;bottom:-40%;height:200%;
+  transform:rotateX(68deg);transform-origin:bottom;
+  background:
+    repeating-linear-gradient(90deg, rgba(169,219,231,.10) 0 1px, transparent 1px 90px),
+    repeating-linear-gradient(0deg, rgba(169,219,231,.07) 0 1px, transparent 1px 90px);
+}
+.hero__wave{position:absolute;left:0;right:0;bottom:4%;width:100%;height:120px;z-index:-1;opacity:.55}
+.hero__wave path{fill:none;stroke:var(--steel);stroke-width:1.2;stroke-dasharray:6 10;animation:flow 14s linear infinite}
+.hero__wave path+path{stroke:var(--steel-2);opacity:.4;stroke-dasharray:2 14;animation-duration:20s;animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-320}}
+
+.hero__inner{padding:120px 0 150px}
+.hero__brand{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(64px,13vw,188px);line-height:.86;letter-spacing:-.025em;
+  margin:0 0 28px;color:var(--text);
+  background:linear-gradient(180deg,#f2f6f9 0%,#b9c9d4 55%,#7d93a1 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero__brand em{font-style:italic;font-weight:500;-webkit-text-fill-color:var(--steel);color:var(--steel)}
+.hero__h1{
+  font-family:var(--sans);font-weight:700;
+  font-size:clamp(26px,3.3vw,44px);line-height:1.15;letter-spacing:-.015em;
+  max-width:24ch;margin:0 0 20px;
+}
+.hero__sub{max-width:56ch;color:var(--muted);font-size:clamp(16px,1.35vw,19px);margin:0 0 36px}
+.hero__meta{margin-top:18px;font-size:13.5px;color:var(--dim);letter-spacing:.01em}
+.hero__meta span+span::before{content:"·";margin:0 10px;color:var(--steel-deep)}
+
+/* load-in motion */
+.rise{opacity:0;transform:translateY(22px);animation:rise .9s var(--ease) forwards}
+.rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.22s}.rise.d3{animation-delay:.36s}.rise.d4{animation-delay:.5s}.rise.d5{animation-delay:.64s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ---------- BUTTONS ---------- */
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.btn{
+  --bg:var(--steel);
+  position:relative;display:inline-flex;align-items:center;gap:12px;
+  padding:17px 28px;border-radius:4px;
+  background:var(--bg);color:var(--ink);
+  font-weight:700;font-size:16px;text-decoration:none;letter-spacing:.005em;
+  overflow:hidden;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s;
+  box-shadow:0 0 0 0 rgba(127,196,214,0);
+}
+.btn::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn:hover{transform:translateY(-2px);background:var(--steel-2);box-shadow:0 14px 34px -14px rgba(127,196,214,.55)}
+.btn:hover::after{transform:translateX(120%)}
+.btn svg{transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.link{
+  font-weight:600;font-size:15.5px;text-decoration:none;color:var(--text);
+  padding:6px 0;border-bottom:1px solid var(--line-2);
+  transition:border-color .3s,color .3s;
+}
+.link:hover{border-color:var(--steel);color:var(--steel-2)}
+
+/* ---------- SECTIONS ---------- */
+section{position:relative}
+.sec{padding:clamp(88px,11vw,150px) 0;border-top:1px solid var(--line)}
+.sec--alt{background:linear-gradient(180deg,var(--slate-2),var(--slate))}
+.eyebrow{display:block;margin-bottom:18px}
+.h2{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.015em;
+  margin:0 0 22px;max-width:20ch;
+}
+.lead{color:var(--muted);font-size:clamp(17px,1.4vw,19px);max-width:60ch;margin:0}
+
+/* scroll reveal (only when JS is on) */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- HOW ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-top:1px solid var(--line-2)}
+.step{padding:34px 34px 10px 0}
+.step+.step{padding-left:34px;border-left:1px solid var(--line)}
+.step__n{font-family:var(--serif);font-size:72px;line-height:1;color:var(--steel);font-style:italic;margin-bottom:14px}
+.step h3{font-size:21px;margin:0 0 12px;letter-spacing:-.01em}
+.step p{color:var(--muted);margin:0 0 12px;font-size:15.5px}
+
+.demo{
+  display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch;margin-top:72px;
+  text-decoration:none;color:inherit;border:1px solid var(--line-2);
+  background:
+    linear-gradient(135deg,rgba(127,196,214,.10),transparent 55%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),
+    var(--ink);
+  transition:border-color .4s;
+}
+.demo:hover{border-color:var(--steel)}
+.demo__screen{position:relative;min-height:260px;display:grid;place-items:center;border-right:1px solid var(--line)}
+.demo__play{width:86px;height:86px;border:1px solid var(--steel);border-radius:50%;display:grid;place-items:center;transition:transform .4s var(--ease),background .4s}
+.demo:hover .demo__play{transform:scale(1.08);background:rgba(127,196,214,.12)}
+.demo__tag{position:absolute;top:18px;left:20px}
+.demo__copy{padding:40px}
+.demo__copy h3{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.05;margin:0 0 14px}
+.demo__copy p{color:var(--muted);margin:0 0 18px;font-size:15.5px}
+
+.hints{margin-top:90px}
+.hints__head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.hints__head h3{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3vw,38px);margin:0}
+.hints__grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-2)}
+.hint{padding:24px 26px 26px 0;border-bottom:1px solid var(--line)}
+.hint:nth-child(3n+2),.hint:nth-child(3n){padding-left:26px;border-left:1px solid var(--line)}
+.hint b{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.01em;margin-bottom:6px}
+.hint b::before{content:"";width:8px;height:8px;background:var(--steel);transform:rotate(45deg)}
+.hint--warn b::before{background:var(--warn)}
+.hint span{display:block;color:var(--dim);font-size:14px;margin-bottom:10px}
+.hint q{display:block;font-family:var(--serif);font-size:20px;line-height:1.3;color:var(--text);quotes:"«" "»"}
+
+/* ---------- FAMILIAR ---------- */
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:60px}
+.pain h3{font-family:var(--serif);font-weight:600;font-style:italic;font-size:30px;line-height:1.1;margin:0 0 14px;color:var(--steel-2)}
+.pain p{color:var(--muted);margin:0;font-size:16px}
+.verdict{margin:80px 0 0;padding-top:34px;border-top:1px solid var(--line-2);
+  font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.6vw,46px);line-height:1.15;max-width:24ch}
+.verdict em{color:var(--steel);font-style:italic}
+
+/* ---------- PRIVACY ---------- */
+.privacy{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+.privacy__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
+.privacy__list li{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:22px 0;border-bottom:1px solid var(--line)}
+.privacy__list .mono{padding-top:4px;color:var(--dim)}
+.privacy__list b{display:block;font-size:17px;margin-bottom:4px}
+.privacy__list p{margin:0;color:var(--muted);font-size:15.5px}
+.offline{margin-top:36px;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14.5px}
+.offline__dot{width:10px;height:10px;border-radius:50%;background:var(--steel);box-shadow:0 0 0 0 rgba(127,196,214,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,196,214,.55)}70%{box-shadow:0 0 0 12px rgba(127,196,214,0)}100%{box-shadow:0 0 0 0 rgba(127,196,214,0)}}
+
+/* ---------- PRICING ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:1px solid var(--line-2)}
+.plan{padding:40px 36px 36px 0;display:flex;flex-direction:column}
+.plan+.plan{padding-left:36px;border-left:1px solid var(--line)}
+.plan--main{position:relative}
+.plan--main::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:var(--steel)}
+.plan .mono{margin-bottom:22px}
+.price{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.02em;margin:0}
+.price small{font-family:var(--sans);font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:6px}
+.price-alt{color:var(--muted);font-size:15px;margin:10px 0 0}
+.plan ul{list-style:none;padding:0;margin:26px 0 30px;flex:1}
+.plan li{position:relative;padding:9px 0 9px 22px;border-bottom:1px solid var(--line);font-size:15.5px;color:#cfd7de}
+.plan li::before{content:"";position:absolute;left:0;top:18px;width:10px;height:1px;background:var(--steel)}
+.plan .btn{align-self:flex-start;padding:14px 22px;font-size:15px}
+.plan .btn--ghost{--bg:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
+.plan .btn--ghost:hover{background:rgba(127,196,214,.1);box-shadow:inset 0 0 0 1px var(--steel)}
+.pricing__note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.pricing__note a{color:var(--steel-2)}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;grid-template-columns:4fr 8fr;gap:72px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:24px 0;font-weight:600;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;margin-top:8px;border-right:1.5px solid var(--steel);border-bottom:1.5px solid var(--steel);transform:rotate(45deg);transition:transform .35s var(--ease)}
+.faq details[open] summary::after{transform:rotate(-135deg) translate(-4px,-4px)}
+.faq details p{margin:-6px 0 26px;color:var(--muted);max-width:64ch;font-size:16px}
+
+/* ---------- AUTHOR ---------- */
+.author{display:grid;grid-template-columns:4fr 8fr;gap:72px;align-items:start}
+.author__name{font-family:var(--serif);font-weight:600;font-size:clamp(40px,4.6vw,60px);line-height:1;margin:0}
+.author__quote{font-family:var(--serif);font-size:clamp(24px,2.4vw,31px);line-height:1.3;margin:0 0 26px;color:var(--text)}
+.author p{color:var(--muted);margin:0 0 18px}
+.reviews-note{margin-top:40px;padding:22px 0 0;border-top:1px dashed var(--line-2);color:var(--dim);font-size:14.5px}
+
+/* ---------- FINAL ---------- */
+.final{position:relative;overflow:hidden;text-align:left;padding:clamp(110px,14vw,190px) 0;border-top:1px solid var(--line);isolation:isolate;background:var(--ink)}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(55% 80% at 85% 100%,rgba(127,196,214,.18),transparent 70%),radial-gradient(40% 60% at 0% 0%,rgba(47,111,128,.22),transparent 70%)}
+.final .h2{font-size:clamp(42px,6.4vw,92px);max-width:16ch}
+.final .lead{margin-bottom:40px}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--dim);font-size:14px;background:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px}
+.foot__brand{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.foot__brand img{width:28px;height:28px;border-radius:6px}
+.foot__brand b{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--text)}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--steel-2)}
+.foot__disc{flex-basis:100%;margin:6px 0 0;max-width:70ch}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:980px){
+  .steps,.hints__grid,.plans{grid-template-columns:1fr}
+  .step,.step+.step,.plan,.plan+.plan{padding:30px 0;border-left:0}
+  .step+.step,.plan+.plan{border-top:1px solid var(--line)}
+  .hint,.hint:nth-child(3n+2),.hint:nth-child(3n){padding:20px 0;border-left:0}
+  .pains{grid-template-columns:1fr;gap:36px}
+  .privacy,.faq,.author{grid-template-columns:1fr;gap:36px}
+  .demo{grid-template-columns:1fr}
+  .demo__screen{border-right:0;border-bottom:1px solid var(--line);min-height:200px}
+  .demo__copy{padding:30px 26px}
+}
+@media (min-width:640px) and (max-width:980px){
+  .hints__grid{grid-template-columns:1fr 1fr}
+  .hint:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+}
+@media (max-width:720px){
+  .nav__links{display:none}
+  body{font-size:16px}
+  .hero__inner{padding:104px 0 80px}
+  .hero__brand{margin-bottom:22px}
+  .btn{width:100%;justify-content:center}
+  .plan .btn{width:auto}
+  .hero__meta span{display:inline-block}
+  .price{font-size:54px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rise{opacity:1;transform:none}
+  .js .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="nav" aria-label="Основная навигация">
+  <a class="nav__mark" href="#top"><img src="icon.png" alt="" width="26" height="26">СЕКУНДАНТ</a>
+  <nav class="nav__links">
+    <a href="#how">Как работает</a>
+    <a href="#privacy">Приватность</a>
+    <a href="#pricing">Тарифы</a>
+    <a href="install.html">Скачать</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__atmo" aria-hidden="true"></div>
+  <div class="hero__table" aria-hidden="true"></div>
+  <svg class="hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 C 120 20, 200 100, 320 60 S 520 10, 640 60 S 860 110, 980 60 S 1200 18, 1320 60 S 1420 80, 1440 60"/>
+    <path d="M0 70 C 160 40, 260 96, 400 66 S 620 30, 760 70 S 980 100, 1120 64 S 1340 36, 1440 70"/>
+  </svg>
+
+  <div class="wrap hero__inner">
+    <p class="hero__brand rise d1" aria-label="Секундант">Секун<em>д</em>ант</p>
+    <h1 id="hero-title" class="hero__h1 rise d2">Профессиональный переговорщик на каждой вашей встрече</h1>
+    <p class="hero__sub rise d3">Слушает Zoom, Телемост или Teams на вашем компьютере, держит план и подсказывает ход. После встречи — протокол и разбор: где усилили позицию, а где отдали лишнее.</p>
+    <div class="cta rise d4">
+      <a class="btn" href="install.html">
+        Попробовать 14 дней бесплатно
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.8"/></svg>
+      </a>
+      <a class="link" href="#how">Как это работает</a>
+    </div>
+    <p class="hero__meta rise d5"><span>Без карты</span><span>Windows и macOS</span><span>Поможем подключить нейросеть</span></p>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="sec">
+  <div class="wrap">
+    <span class="mono eyebrow reveal">Как работает</span>
+    <h2 class="h2 reveal">План до встречи, подсказки во время, разбор после</h2>
+    <p class="lead reveal">Вы слушаете, чтобы ответить. Секундант — чтобы ничего не упустить.</p>
+
+    <div class="steps">
+      <article class="step reveal">
+        <div class="step__n">1</div>
+        <h3>Подготовка</h3>
+        <p>Опишите встречу своими словами или надиктуйте: кто участвует, чего хотите, что было раньше. Можно добавить переписку и прошлые протоколы.</p>
+        <p>Секундант задаст уточняющие вопросы и соберёт план: минимум, цель и максимум, козыри, ответы на возражения, красные линии и чек-лист.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step__n">2</div>
+        <h3>Встреча</h3>
+        <p>Нажмите «Начать запись». Секундант слышит ваш микрофон и звук встречи на компьютере. К звонку он не подключается и в списке участников не появляется.</p>
+        <p>Слева — расшифровка, справа — чек-лист, в центре — одна-две подсказки, которые читаются за 2–3 секунды. Нужна прямо сейчас — нажмите F2.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step__n">3</div>
+        <h3>Протокол и разбор</h3>
+        <p><strong>Протокол</strong> — для участников: решения, поручения с ответственными и сроками, открытые вопросы. Можно по шаблону вашей компании.</p>
+        <p><strong>Разбор</strong> — только для вас: сверка с планом, доля эфира, где позиция ослабла — с цитатой и таймкодом, и готовые формулировки для письма.</p>
+      </article>
+    </div>
+
+    <a class="demo reveal" href="mailto:egiazaryanas@gmail.com?subject=%D0%A1%D0%B5%D0%BA%D1%83%D0%BD%D0%B4%D0%B0%D0%BD%D1%82%20%E2%80%94%20%D0%B4%D0%B5%D0%BC%D0%BE" aria-label="Демо 2 минуты — скоро. Написать, чтобы получить первым">
+      <div class="demo__screen">
+        <span class="mono demo__tag">Демо · 2 мин — скоро</span>
+        <span class="demo__play" aria-hidden="true">
+          <svg width="22" height="26" viewBox="0 0 22 26"><path d="M2 2l18 11L2 24z" fill="none" stroke="#7fc4d6" stroke-width="1.6"/></svg>
+        </span>
+      </div>
+      <div class="demo__copy">
+        <h3>Одна встреча за две минуты</h3>
+        <p>Клиент говорит: «У других на 20% дешевле». На экране — «Осторожно: не обсуждайте скидку без встречного условия» и готовый ответ. После — уступка на 31-й минуте и формулировка, чтобы отыграть её в письме.</p>
+        <span class="link">Прислать видео, когда выйдет</span>
+      </div>
+    </a>
+
+    <div class="hints">
+      <div class="hints__head reveal">
+        <h3>Шесть типов подсказок</h3>
+        <span class="mono">Не чаще раза в 20 секунд · сразу, если вас спросили</span>
+      </div>
+      <div class="hints__grid">
+        <div class="hint reveal"><b>Ответ</b><span>Вопрос адресован вам</span><q>Сроки держим, если макеты согласуем до пятницы.</q></div>
+        <div class="hint reveal"><b>Спросить</b><span>Вопрос, который стоит задать сейчас</span><q>Кто, кроме вас, участвует в решении по бюджету?</q></div>
+        <div class="hint reveal"><b>Аргумент</b><span>Тезис из плана, которому пришло время</span><q>Напомните: прошлый запуск прошёл без переносов.</q></div>
+        <div class="hint hint--warn reveal"><b>Осторожно</b><span>Риск в эту секунду</span><q>Скидка без встречного условия. Попросите предоплату.</q></div>
+        <div class="hint reveal"><b>Зафиксировать</b><span>Договорённость, которую пора закрепить</span><q>Проговорите: перечень доработок — от них до 20-го.</q></div>
+        <div class="hint reveal"><b>По плану</b><span>Пункт плана, который ещё не прозвучал</span><q>Условия оплаты не обсудили — пункт 5 чек-листа.</q></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILIAR -->
+<section class="sec sec--alt" aria-labelledby="pain-title">
+  <div class="wrap">
+    <span class="mono eyebrow reveal">Знакомо?</span>
+    <h2 id="pain-title" class="h2 reveal">Три момента, которые стоят денег</h2>
+    <div class="pains">
+      <div class="pain reveal">
+        <h3>«Ладно, давайте так»</h3>
+        <p>Согласились на скидку или короткий срок и ничего не попросили взамен. Поняли это уже после звонка.</p>
+      </div>
+      <div class="pain reveal">
+        <h3>Аргумент вспомнился в лифте</h3>
+        <p>Готовились, но в нужную секунду плана не было перед глазами.</p>
+      </div>
+      <div class="pain reveal">
+        <h3>«Вроде договорились»</h3>
+        <p>Через неделю у каждой стороны своя версия: кто, что и к какому сроку. Протокол пишется вечером по памяти.</p>
+      </div>
+    </div>
+    <p class="verdict reveal">Переговоры чаще проигрываются не на подготовке, а <em>в моменте</em>.</p>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section id="privacy" class="sec" aria-labelledby="privacy-title">
+  <div class="wrap privacy">
+    <div>
+      <span class="mono eyebrow reveal">Приватность</span>
+      <h2 id="privacy-title" class="h2 reveal">Звук не покидает ваш компьютер</h2>
+      <p class="lead reveal">Секундант не подключается к звонку: никаких ботов в списке участников и сообщений в чате.</p>
+      <p class="offline reveal"><span class="offline__dot" aria-hidden="true"></span>Выключите Wi-Fi — расшифровка продолжится.</p>
+    </div>
+    <ul class="privacy__list">
+      <li class="reveal"><span class="mono">01</span><div><b>Расшифровка — на вашем процессоре</b><p>Речь в текст переводит модель GigaAM прямо на компьютере.</p></div></li>
+      <li class="reveal"><span class="mono">02</span><div><b>Звук не сохраняется</b><p>На диске остаётся только текст: расшифровка, план, протокол и разбор — в папке «Документы\Секундант».</p></div></li>
+      <li class="reveal"><span class="mono">03</span><div><b>В нейросеть уходит только текст</b><p>Напрямую от вас к выбранному провайдеру, по вашему ключу. Через наши серверы он не проходит. Нужно, чтобы данные оставались в России, — выберите GigaChat.</p></div></li>
+      <li class="reveal"><span class="mono">04</span><div><b>Ключ хранится зашифрованным</b><p>В Windows — средствами системы, на Mac — в «Связке ключей». Прочитать его может только ваша учётная запись.</p></div></li>
+      <li class="reveal"><span class="mono">05</span><div><b>Мы получаем только данные лицензии</b><p>Номер лицензии, версия, ОС, число и длительность встреч. Ни звука, ни текста, ни ключей.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="sec sec--alt" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <span class="mono eyebrow reveal">Тарифы</span>
+    <h2 id="pricing-title" class="h2 reveal">Одна уступка без обмена обычно стоит дороже года Pro</h2>
+    <p class="lead reveal">14 дней бесплатно, без карты. Нейросеть оплачивается отдельно — провайдеру напрямую, по вашему ключу, без нашей наценки.</p>
+
+    <div class="plans">
+      <div class="plan plan--main reveal">
+        <span class="mono">Pro · помесячно</span>
+        <p class="price">990 ₽<small>/ месяц</small></p>
+        <p class="price-alt">Возврат в течение 14 дней после оплаты</p>
+        <ul>
+          <li>Встречи и подсказки без ограничений</li>
+          <li>План, протокол и разбор</li>
+          <li>Свой шаблон протокола и правила разбора</li>
+          <li>Windows и macOS</li>
+        </ul>
+        <a class="btn" href="install.html">Скачать и начать триал</a>
+      </div>
+      <div class="plan reveal">
+        <span class="mono">Pro · на год</span>
+        <p class="price">9 900 ₽<small>/ год</small></p>
+        <p class="price-alt">825 ₽ в месяц — два месяца в подарок</p>
+        <ul>
+          <li>Всё, что в Pro</li>
+          <li>Один платёж в год</li>
+          <li>Счёт на организацию или ИП</li>
+          <li>Возврат в течение 14 дней</li>
+        </ul>
+        <a class="btn btn--ghost" href="install.html">Скачать и начать триал</a>
+      </div>
+      <div class="plan reveal">
+        <span class="mono">Ранний доступ · 100 мест</span>
+        <p class="price">6 900 ₽<small>/ первый год</small></p>
+        <p class="price-alt">Со второго года — 9 900 ₽ в год</p>
+        <ul>
+          <li>Всё, что в Pro</li>
+          <li>Для первых 100 пользователей</li>
+          <li>Взамен — интервью и честный отзыв</li>
+        </ul>
+        <a class="btn btn--ghost" href="mailto:egiazaryanas@gmail.com?subject=%D0%A1%D0%B5%D0%BA%D1%83%D0%BD%D0%B4%D0%B0%D0%BD%D1%82%20%E2%80%94%20%D1%80%D0%B0%D0%BD%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF">Занять место</a>
+      </div>
+    </div>
+
+    <div class="pricing__note reveal">
+      <span>После пробного периода встречи, протоколы и разборы остаются у вас — закрывается только новая запись.</span>
+      <span>Команда от 5 мест — <a href="mailto:egiazaryanas@gmail.com?subject=%D0%A1%D0%B5%D0%BA%D1%83%D0%BD%D0%B4%D0%B0%D0%BD%D1%82%20%E2%80%94%20Business%20%D0%BF%D0%B8%D0%BB%D0%BE%D1%82">пилот на 30 дней</a></span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div>
+      <span class="mono eyebrow reveal">Вопросы</span>
+      <h2 id="faq-title" class="h2 reveal">Коротко о важном</h2>
+    </div>
+    <div class="reveal">
+      <details>
+        <summary>Законно ли расшифровывать встречу?</summary>
+        <p>Вы участник разговора и ведёте заметки о собственной встрече. Звук не сохраняется, текст хранится только у вас. Хорошая практика — сказать в начале: «Веду заметки с ассистентом». Если в компании есть правила о записи встреч, соблюдайте их.</p>
+      </details>
+      <details>
+        <summary>Заметит ли собеседник?</summary>
+        <p>Секундант не подключается к звонку и ничего не передаёт в него. Окно видно только при демонстрации всего экрана — показывайте отдельное окно или держите Секундант на втором мониторе. Скрывать ассистента мы не предлагаем.</p>
+      </details>
+      <details>
+        <summary>Нужен ли интернет?</summary>
+        <p>Для расшифровки — нет, она работает на компьютере. Для плана, подсказок, протокола и разбора — да. Если связь пропала, расшифровка продолжится, а протокол и разбор можно собрать позже.</p>
+      </details>
+      <details>
+        <summary>Работает на Mac?</summary>
+        <p>Да, на Mac с Apple M1–M4 и macOS 13 и новее — пока в статусе беты. Mac на Intel не поддерживаются.</p>
+      </details>
+      <details>
+        <summary>Можно оплатить от юрлица и вернуть деньги?</summary>
+        <p>Да. Выставим счёт на организацию или ИП. В течение 14 дней после оплаты вернём полную сумму — напишите на egiazaryanas@gmail.com.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHOR -->
+<section class="sec sec--alt" aria-labelledby="author-title">
+  <div class="wrap author">
+    <div>
+      <span class="mono eyebrow reveal">Об авторе</span>
+      <h2 id="author-title" class="author__name reveal">Артём<br>Егиазарян</h2>
+    </div>
+    <div class="reveal">
+      <p class="author__quote">Переговоры редко проигрываются из-за слабой позиции. Чаще — в моменте: рано сказал «хорошо», уступил без обмена, вспомнил главный аргумент, когда звонок уже закончился.</p>
+      <p>Подготовка не спасает, если в нужную секунду плана нет перед глазами. Секундант — инструмент, которого не хватало мне самому: план перед глазами, короткая подсказка вовремя и честный разбор после.</p>
+      <p>На письма отвечаю сам: <a class="link" href="mailto:egiazaryanas@gmail.com">egiazaryanas@gmail.com</a></p>
+      <p class="reviews-note">Отзывы появятся после раннего доступа.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" aria-labelledby="final-title">
+  <div class="wrap">
+    <span class="mono eyebrow reveal">Ранний доступ открыт</span>
+    <h2 id="final-title" class="h2 reveal">Следующие переговоры — с Секундантом</h2>
+    <p class="lead reveal">План перед глазами. Подсказка вовремя. Честный разбор после. Решения на встрече — за вами.</p>
+    <div class="cta reveal">
+      <a class="btn" href="install.html">
+        Попробовать 14 дней бесплатно
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.8"/></svg>
+      </a>
+      <a class="link" href="#how">Как это работает</a>
+    </div>
+    <p class="hero__meta reveal"><span>Без карты</span><span>Windows и macOS</span><span>Поможем подключить нейросеть</span></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot__brand"><img src="icon.png" alt="" width="28" height="28"><b>Секундант</b></div>
+    <div>© 2026 Егиазарян Артём Самвелович · <a href="mailto:egiazaryanas@gmail.com">egiazaryanas@gmail.com</a></div>
+    <p class="foot__disc">
+      <a href="install.html">Установка</a> ·
+      <a href="keys.html">Ключ нейросети</a> ·
+      <a href="oferta.html">Оферта</a> ·
+      <a href="privacy.html">Персональные данные</a> ·
+      <a href="https://github.com/egiazaryanas-bit/sekundant-dist/releases">Все версии</a>
+    </p>
+    <p class="foot__disc">Секундант — ассистент для деловых встреч и переговоров. Подсказки и разбор — рекомендации. Решения на встрече принимаете вы.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  els.forEach(function(e,i){
+    var sib=e.parentElement?Array.prototype.indexOf.call(e.parentElement.children,e):0;
+    e.style.transitionDelay=Math.min(sib,5)*70+'ms';
+    io.observe(e);
+  });
+})();
+</script>
+</body>
+</html>

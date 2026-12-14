@@ -1,0 +1,33 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Публичная оферта — Секундант</title>
+<meta name="theme-color" content="#14181d">
+<link rel="icon" type="image/png" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+body{margin:0;background:#151a20;color:#e6ebf0;font-family:Manrope,system-ui,sans-serif;line-height:1.65}
+.wrap{width:min(760px,100% - 40px);margin:0 auto;padding:48px 0 80px}
+a{color:#7fc4d6}h1{font-size:1.8rem;line-height:1.25}pre{
+  white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:.86rem;
+  color:#9aa6b2;background:#1b2128;border:1px solid rgba(178,196,214,.14);border-radius:12px;padding:20px;
+}
+.nav{margin-bottom:28px;font-size:14px}.nav a{color:#9aa6b2;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><a href="index.html">← Секундант</a></nav>
+  <h1>Публичная оферта</h1>
+  <p style="color:#9aa6b2">Редакция от 14.12.2026. Полный текст также в репозитории: <code>legal/OFERTA.txt</code>.</p>
+  <pre id="txt">Загрузка…</pre>
+</div>
+<script>
+fetch('oferta.txt').then(r=>r.text()).then(t=>{document.getElementById('txt').textContent=t}).catch(()=>{
+  document.getElementById('txt').textContent='См. файл oferta.txt рядом с этой страницей.';
+});
+</script>
+</body>
+</html>

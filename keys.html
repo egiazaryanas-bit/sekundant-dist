@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ключ нейросети — Секундант</title>
+<meta name="description" content="Как подключить GigaChat, российский шлюз или свой ключ Claude/ChatGPT/DeepSeek к Секунданту за 5 минут.">
+<meta name="theme-color" content="#14181d">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1216;--slate:#151a20;--line:rgba(178,196,214,.14);--text:#e6ebf0;--muted:#9aa6b2;
+  --steel:#7fc4d6;--serif:"Cormorant Garamond",serif;--sans:"Manrope",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;--wrap:820px;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--slate);color:var(--text);font-family:var(--sans);line-height:1.6}
+a{color:var(--steel)}a:hover{text-decoration:underline}
+.wrap{width:min(var(--wrap),100% - 40px);margin:0 auto;padding:48px 0 80px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;font-size:14px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover{color:var(--text)}
+.brand{display:flex;gap:10px;align-items:center;color:var(--text)!important;font-weight:700;text-decoration:none!important}
+.brand img{width:26px;height:26px;border-radius:6px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
+h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);font-weight:600;line-height:1.15;margin:8px 0 16px}
+.lead{color:var(--muted);font-size:1.05rem;margin:0 0 28px}
+h2{font-family:var(--serif);font-size:1.45rem;margin:36px 0 10px}
+ol,ul{padding-left:1.2em;color:var(--muted)}li{margin:8px 0}
+.card{
+  margin:16px 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:#1b2128;
+}
+.card h3{margin:0 0 8px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.note{margin-top:28px;padding:16px 18px;border-left:3px solid var(--steel);background:#1b2128;color:var(--muted)}
+.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="index.html"><img src="icon.png" alt="">Секундант</a>
+    <a href="install.html">Установка</a>
+  </nav>
+
+  <p class="mono">Нейросеть · BYOK</p>
+  <h1>Ключ нейросети за 5 минут</h1>
+  <p class="lead">Расшифровка речи работает на вашем компьютере без ключа. Для плана, подсказок, протокола и разбора нужен ключ выбранной нейросети — вы платите провайдеру напрямую, без нашей наценки.</p>
+
+  <div class="card">
+    <h3>1. GigaChat (Сбер) — удобно из России</h3>
+    <p>Зайдите на <a href="https://developers.sber.ru" rel="noopener" target="_blank">developers.sber.ru</a>, создайте проект GigaChat API, получите ключ авторизации. В Секунданте: Настройки → GigaChat → вставьте ключ → «Проверить ключ». Оплата российской картой, данные остаются в контуре Сбера.</p>
+  </div>
+  <div class="card">
+    <h3>2. Российский шлюз (Claude / ChatGPT в рублях)</h3>
+    <p>Возьмите ключ у шлюза с оплатой картой РФ (например ProxyAPI, VseGPT и аналоги). В настройках укажите ключ и поле «Адрес API» (base URL шлюза). Дальше — как с прямым ключом.</p>
+  </div>
+  <div class="card">
+    <h3>3. Свой ключ</h3>
+    <p>Уже есть Claude, ChatGPT, DeepSeek, GigaChat или Qwen — вставьте в Настройки. Для OpenAI-совместимых серверов можно задать свой base URL.</p>
+  </div>
+
+  <h2>Сколько это стоит</h2>
+  <p style="color:var(--muted)">Подсказки идут часто, но короткими запросами; план, протокол и разбор — реже и длиннее. Точную стоимость часа встречи публикуем после замера на дефолтной модели. В настройках можно выбрать отдельную быструю модель только для подсказок.</p>
+
+  <div class="note">
+    Не получается за 5 минут? Напишите на <a href="mailto:egiazaryanas@gmail.com?subject=%D0%A1%D0%B5%D0%BA%D1%83%D0%BD%D0%B4%D0%B0%D0%BD%D1%82%20%E2%80%94%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%D1%81%20%D0%BA%D0%BB%D1%8E%D1%87%D0%BE%D0%BC">egiazaryanas@gmail.com</a> — подключим вместе за 10 минут в Телемосте.
+  </div>
+
+  <div class="foot">
+    <a href="install.html">← Скачать программу</a> ·
+    <a href="index.html">На главную</a>
+  </div>
+</div>
+</body>
+</html>
