@@ -11,7 +11,7 @@
 - macOS (Apple M1–M4, бета): https://ai-sekundant.ru/downloads/mac/
 - Все версии: https://github.com/egiazaryanas-bit/sekundant-dist/releases
 
-Актуальная версия: **1.0.6**. Триал 14 дней стартует при первом запуске.
+Актуальная версия: **1.0.7**. Триал 14 дней стартует при первом запуске.
 
 Вопросы и ключи Pro: egiazaryanas@gmail.com
 
