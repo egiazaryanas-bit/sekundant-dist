@@ -189,16 +189,16 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;color:var(--acce
   }
   function applyProdamus(options) {
     document.getElementById("lead").textContent =
-      "Оплатите через Prodamus. Ключ появится на странице заказа после подтверждения платежа." +
+      "Оплатите через Prodamus. После оплаты вы получите новый ключ или подтверждение продления." +
       (options.email ? " Копию отправим на почту." : "");
     setCta("cta-month", "/payment/?plan=month", "Оплатить · 990 ₽");
     setCta("cta-year", "/payment/?plan=year", "Оплатить · 9 900 ₽");
     setCta("cta-early", "/payment/?plan=early", "Оплатить · 6 900 ₽");
     document.getElementById("sbp-box").classList.add("hidden");
     document.getElementById("steps").innerHTML =
-      "<li>Выберите тариф и укажите почту для заказа.</li>" +
-      "<li>Оплатите на странице Prodamus и вернитесь к заказу за ключом.</li>" +
-      "<li>В приложении откройте «Тарифы», вставьте ключ и нажмите «Активировать».</li>";
+      "<li>Выберите тариф и укажите почту. Для продления введите прежний ключ в форме заказа.</li>" +
+      "<li>Оплатите через Prodamus и вернитесь к заказу за ключом или подтверждением продления.</li>" +
+      "<li>Откройте «Тарифы» в приложении. Активируйте новый ключ или нажмите «Проверить доступ» после продления.</li>";
   }
   function loadFallback() {
     return fetch("pay.public.json", { cache: "no-store" })
