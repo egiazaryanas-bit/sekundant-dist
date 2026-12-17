@@ -187,10 +187,29 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;color:var(--acce
       setCta("cta-early", defaults.early, "Занять место · 6 900 ₽");
     }
   }
-  fetch("pay.public.json", { cache: "no-store" })
+  function applyProdamus(options) {
+    document.getElementById("lead").textContent =
+      "Оплатите через Prodamus. Ключ появится на странице заказа после подтверждения платежа." +
+      (options.email ? " Копию отправим на почту." : "");
+    setCta("cta-month", "/payment/?plan=month", "Оплатить · 990 ₽");
+    setCta("cta-year", "/payment/?plan=year", "Оплатить · 9 900 ₽");
+    setCta("cta-early", "/payment/?plan=early", "Оплатить · 6 900 ₽");
+    document.getElementById("sbp-box").classList.add("hidden");
+    document.getElementById("steps").innerHTML =
+      "<li>Выберите тариф и укажите почту для заказа.</li>" +
+      "<li>Оплатите на странице Prodamus и вернитесь к заказу за ключом.</li>" +
+      "<li>В приложении откройте «Тарифы», вставьте ключ и нажмите «Активировать».</li>";
+  }
+  function loadFallback() {
+    return fetch("pay.public.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(apply)
+      .catch(function () { apply({}); });
+  }
+  fetch("/payment/index.php?availability=1", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : {}; })
-    .then(apply)
-    .catch(function () { apply({}); });
+    .then(function (options) { return options.enabled ? applyProdamus(options) : loadFallback(); })
+    .catch(loadFallback);
 })();
 </script>
 </body>
